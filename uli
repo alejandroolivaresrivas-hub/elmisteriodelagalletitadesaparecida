@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El misterio de la galletita desaparecida</title>
+  <style>
+    :root {
+      --bg-wood: #5c4033;
+      --paper: #fdfaf3;
+      --paper-shadow: #e6dfd1;
+      --ink: #2c241d;
+      --accent: #b85d38;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at center, #785543 0%, var(--bg-wood) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .scene {
+      width: 100%;
+      max-width: 920px;
+      aspect-ratio: 3 / 2;
+      position: relative;
+      perspective: 2000px;
+    }
+
+    .book {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      background: var(--paper);
+      border-radius: 6px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .spine {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.08) 0%,
+        rgba(0, 0, 0, 0.22) 50%,
+        rgba(0, 0, 0, 0.08) 100%
+      );
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .spread {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .spread.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 5;
+    }
+
+    .page {
+      width: 50%;
+      height: 100%;
+      padding: 36px 40px;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .page.left {
+      border-right: 1px solid var(--paper-shadow);
+    }
+
+    .page.image-page {
+      padding: 18px;
+      background: #f5efe2;
+    }
+
+    .page.image-page img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .cover-full {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #3e2b22;
+      padding: 20px;
+    }
+
+    .cover-full img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .dialogue {
+      font-style: italic;
+      color: #4a3b30;
+    }
+
+    .page-number {
+      position: absolute;
+      bottom: 14px;
+      font-size: 0.85rem;
+      color: #8c7b6c;
+    }
+
+    .page.left .page-number {
+      left: 24px;
+    }
+
+    .page.right .page-number {
+      right: 24px;
+    }
+
+    .controls {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      font-size: 1rem;
+      font-family: inherit;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: #9c4d2d;
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      background: #9e8f84;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .indicator {
+      color: #f7efe6;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+    }
+
+    @media (max-width: 720px) {
+      .scene {
+        aspect-ratio: auto;
+        min-height: 520px;
+      }
+      .spread {
+        flex-direction: column;
+        position: relative;
+        display: none;
+      }
+      .spread.active {
+        display: flex;
+      }
+      .page {
+        width: 100%;
+        height: auto;
+        padding: 24px;
+      }
+      .spine {
+        display: none;
+      }
+      .page.image-page img {
+        max-height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scene">
+    <div class="book">
+      <div class="spine"></div>
+
+      <!-- Página 0: Portada -->
+      <div class="spread active">
+        <div class="cover-full">
+          <img src="portada.jpg" alt="Portada: El misterio de la galletita desaparecida" />
+        </div>
+      </div>
+
+      <!-- Página 1: Inicio -->
+      <div class="spread">
+        <div class="page left">
+          <h1>El misterio de la galletita desaparecida</h1>
+          <p>
+            La tarde en Palermo era tibia y tranquila, con el sol colándose por las persianas hasta el living.
+            Sobre la mesa baja quedaba un plato con tres galletitas de avena. Dos minutos después, cuando
+            volviste de buscar un vaso de agua, <strong>solo quedaba una</strong>.
+          </p>
+          <p>
+            Uli, de apenas dos años, estaba sentado en el piso con los ojos bien abiertos, señalando el plato
+            con un dedo rechoncho y diciendo:
+          </p>
+          <p class="dialogue">—¡No fue!</p>
+          <p class="dialogue">—Ajá —respondiste, acomodándote un sombrero imaginario de detective—. Tenemos un caso serio en nuestras manos. ¿Aceptas ser mi compañero de investigación?</p>
+          <span class="page-number">2</span>
+        </div>
+        <div class="page right image-page">
+          <img src="escena1.jpg" alt="Uli y su padrino revisando el plato con la galletita" />
+          <span class="page-number">3</span>
+        </div>
+      </div>
+
+      <!-- Página 2: Pista 1 y 2 -->
+      <div class="spread">
+        <div class="page left">
+          <h2>Pista número uno: el rastro en la alfombra</h2>
+          <p>
+            En el suelo, justo al lado de la mesa, había dos migas doradas y una huella diminuta de media blanca.
+            Uli se agachó —con todo el equilibrio que le permitían sus dos años—, tocó una miga con cuidado y
+            la llevó directo a su boca antes de que pudieras decir <em>«no, eso es evidencia»</em>.
+          </p>
+          <p class="dialogue">—¡Ñam! —anunció.</p>
+          <h2>Pista número dos: el interrogatorio en el pasillo</h2>
+          <p>
+            La media blanca apuntaba hacia el pasillo. Allí estaba el gato, estirándose como si acabara de
+            terminar un turno de doce horas en la oficina. Uli le hizo un <em>«miau»</em> muy convincente y
+            luego señaló hacia el baño.
+          </p>
+          <span class="page-number">4</span>
+        </div>
+        <div class="page right image-page">
+          <img src="escena2.jpg" alt="Uli y su padrino interrogando al gato en el pasillo" />
+          <span class="page-number">5</span>
+        </div>
+      </div>
+
+      <!-- Página 3: Final -->
+      <div class="spread">
+        <div class="page left">
+          <h2>El giro final: el escondite perfecto</h2>
+          <p>
+            En el baño, la puerta estaba entornada. Al asomarte, viste a Uli agachado junto al cesto de la ropa,
+            intentando meter una galletita mordisqueada dentro de una pantufla. Cuando te escuchó, levantó la
+            vista con una sonrisa culpable y desarmante.
+          </p>
+          <p class="dialogue">—¡Pista! —dijo, alzando la galletita como un trofeo.</p>
+          <p class="dialogue">
+            —Caso resuelto —concluiste, levantándolo a upa—. El sospechoso principal actuó por impulso,
+            escondió el botín en un calzado y sobornó al testigo felino con indiferencia.
+          </p>
+          <p>
+            ¿La condena? Un abrazo gigante, lavarse las manos y compartir la última galletita mitad y mitad
+            antes de que caiga la noche.
+          </p>
+          <span class="page-number">6</span>
+        </div>
+        <div class="page right image-page">
+          <img src="escena3.jpg" alt="Uli levantando la galletita mordisqueada en el baño" />
+          <span class="page-number">7</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="prevBtn" disabled>← Anterior</button>
+    <span class="indicator" id="indicator">Portada</span>
+    <button id="nextBtn">Siguiente →</button>
+  </div>
+
+  <script>
+    const spreads = Array.from(document.querySelectorAll(".spread"));
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const indicator = document.getElementById("indicator");
+
+    const labels = ["Portada", "Páginas 2–3", "Páginas 4–5", "Páginas 6–7"];
+    let current = 0;
+
+    function updateBook() {
+      spreads.forEach((spread, index) => {
+        spread.classList.toggle("active", index === current);
+      });
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === spreads.length - 1;
+      indicator.textContent = labels[current] || `Página ${current}`;
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (current > 0) {
+        current--;
+        updateBook();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (current < spreads.length - 1) {
+        current++;
+        updateBook();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") nextBtn.click();
+      if (e.key === "ArrowLeft") prevBtn.click();
+    });
+  </script>
+
+</body>
+</html>
