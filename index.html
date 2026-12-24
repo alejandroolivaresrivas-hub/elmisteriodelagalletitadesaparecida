@@ -11,6 +11,8 @@
       --paper-shadow: #e6dfd1;
       --ink: #2c241d;
       --accent: #b85d38;
+      --panel: rgba(34, 24, 19, 0.94);
+      --panel-border: rgba(255, 245, 232, 0.18);
     }
 
     * {
@@ -29,6 +31,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
+      gap: 16px;
     }
 
     .scene {
@@ -167,32 +170,113 @@
       right: 24px;
     }
 
-    .controls {
-      margin-top: 22px;
+    .audio-menu {
+      width: 100%;
+      max-width: 920px;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      color: #f7efe6;
       display: flex;
-      align-items: center;
-      gap: 18px;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
-    button {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 10px 22px;
-      font-size: 1rem;
+    .audio-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .audio-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button, select {
       font-family: inherit;
       border-radius: 999px;
+      border: none;
       cursor: pointer;
+    }
+
+    .audio-btn {
+      background: #efe3d3;
+      color: #2c241d;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .audio-btn.primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .audio-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+
+    .audio-menu select {
+      background: #3a2a22;
+      color: #f7efe6;
+      border: 1px solid var(--panel-border);
+      padding: 6px 12px;
+      font-size: 0.88rem;
+    }
+
+    .audio-timeline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: #e4d6c5;
+    }
+
+    .audio-timeline input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .audio-status {
+      font-size: 0.82rem;
+      color: #d7b99e;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .nav-btn {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 22px;
+      font-size: 1rem;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
       transition: transform 0.15s ease, background 0.15s ease;
     }
 
-    button:hover:not(:disabled) {
+    .nav-btn:hover:not(:disabled) {
       background: #9c4d2d;
       transform: translateY(-1px);
     }
 
-    button:disabled {
+    .nav-btn:disabled {
       background: #9e8f84;
       cursor: not-allowed;
       box-shadow: none;
@@ -319,11 +403,51 @@
     </div>
   </div>
 
-  <div class="controls">
-    <button id="prevBtn" disabled>← Anterior</button>
-    <span class="indicator" id="indicator">Portada</span>
-    <button id="nextBtn">Siguiente →</button>
+  <div class="audio-menu" aria-label="Menú de narración">
+    <div class="audio-top">
+      <div class="audio-buttons">
+        <button id="playPauseBtn" class="audio-btn primary" type="button">▶ Reproducir</button>
+        <button id="stopBtn" class="audio-btn" type="button">⏹ Detener</button>
+        <button id="restartBtn" class="audio-btn" type="button">↺ Reiniciar</button>
+      </div>
+      <div class="audio-meta">
+        <label for="trackSelect">Página:</label>
+        <select id="trackSelect">
+          <option value="0">Portada (audio-portada.mp3)</option>
+          <option value="1">Páginas 2–3 (audio-p2-3.mp3)</option>
+          <option value="2">Páginas 4–5 (audio-p4-5.mp3)</option>
+          <option value="3">Páginas 6–7 (audio-p6-7.mp3)</option>
+        </select>
+
+        <label for="speedSelect">Velocidad:</label>
+        <select id="speedSelect">
+          <option value="0.85">0.85x</option>
+          <option value="1" selected>1x</option>
+          <option value="1.15">1.15x</option>
+        </select>
+
+        <label>
+          <input type="checkbox" id="autoAdvance" checked />
+          Seguir al terminar
+        </label>
+      </div>
+    </div>
+
+    <div class="audio-timeline">
+      <span id="currentTime">0:00</span>
+      <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" />
+      <span id="duration">0:00</span>
+      <span id="audioStatus" class="audio-status">Listo</span>
+    </div>
   </div>
+
+  <div class="controls">
+    <button id="prevBtn" class="nav-btn" disabled>← Anterior</button>
+    <span class="indicator" id="indicator">Portada</span>
+    <button id="nextBtn" class="nav-btn">Siguiente →</button>
+  </div>
+
+  <audio id="narrator" preload="metadata"></audio>
 
   <script>
     const spreads = Array.from(document.querySelectorAll(".spread"));
@@ -331,37 +455,97 @@
     const nextBtn = document.getElementById("nextBtn");
     const indicator = document.getElementById("indicator");
 
-    const labels = ["Portada", "Páginas 2–3", "Páginas 4–5", "Páginas 6–7"];
-    let current = 0;
+    const narrator = document.getElementById("narrator");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const trackSelect = document.getElementById("trackSelect");
+    const speedSelect = document.getElementById("speedSelect");
+    const autoAdvance = document.getElementById("autoAdvance");
+    const seekBar = document.getElementById("seekBar");
+    const currentTimeEl = document.getElementById("currentTime");
+    const durationEl = document.getElementById("duration");
+    const audioStatus = document.getElementById("audioStatus");
 
-    function updateBook() {
-      spreads.forEach((spread, index) => {
-        spread.classList.toggle("active", index === current);
-      });
-      prevBtn.disabled = current === 0;
-      nextBtn.disabled = current === spreads.length - 1;
-      indicator.textContent = labels[current] || `Página ${current}`;
+    const labels = ["Portada", "Páginas 2–3", "Páginas 4–5", "Páginas 6–7"];
+    const tracks = [
+      "audio-portada.mp3",
+      "audio-p2-3.mp3",
+      "audio-p4-5.mp3",
+      "audio-p6-7.mp3"
+    ];
+
+    let current = 0;
+    let isSeeking = false;
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
     }
 
-    prevBtn.addEventListener("click", () => {
-      if (current > 0) {
-        current--;
-        updateBook();
+    function loadPage(index, autoplay = false) {
+      current = Math.max(0, Math.min(spreads.length - 1, index));
+      spreads.forEach((spread, i) => {
+        spread.classList.toggle("active", i === current);
+      });
+
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === spreads.length - 1;
+      indicator.textContent = labels[current] || `Página ${current}`; trackSelect.value = String(current);  narrator.pause(); narrator.src = tracks[current]; narrator.playbackRate = Number(speedSelect.value); narrator.load();  seekBar.value = 0; currentTimeEl.textContent = "0:00"; durationEl.textContent = "0:00"; playPauseBtn.textContent = "▶ Reproducir"; audioStatus.textContent = `Cargando ${tracks[current]}...`;
+
+      if (autoplay) {
+        narrator.play().catch(() => {
+          audioStatus.textContent = "Tocá Reproducir para escuchar";
+        });
+      }
+    }
+
+    playPauseBtn.addEventListener("click", () => {
+      if (narrator.paused) {
+        narrator.play().catch(() => {
+          audioStatus.textContent = `Falta subir ${tracks[current]}`;
+        });
+      } else {
+        narrator.pause();
       }
     });
 
-    nextBtn.addEventListener("click", () => {
-      if (current < spreads.length - 1) {
-        current++;
-        updateBook();
+    stopBtn.addEventListener("click", () => {
+      narrator.pause();
+      narrator.currentTime = 0;
+      playPauseBtn.textContent = "▶ Reproducir";
+      audioStatus.textContent = "Detenido";
+    });
+
+    restartBtn.addEventListener("click", () => {
+      narrator.currentTime = 0;
+      narrator.play().catch(() => {});
+    });
+
+    trackSelect.addEventListener("change", () => {
+      loadPage(Number(trackSelect.value), true);
+    });
+
+    speedSelect.addEventListener("change", () => {
+      narrator.playbackRate = Number(speedSelect.value);
+    });
+
+    seekBar.addEventListener("input", () => {
+      isSeeking = true;
+      if (narrator.duration) {
+        currentTimeEl.textContent = formatTime((seekBar.value / 100) * narrator.duration);
       }
     });
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") nextBtn.click();
-      if (e.key === "ArrowLeft") prevBtn.click();
+    seekBar.addEventListener("change", () => {
+      if (narrator.duration) {
+        narrator.currentTime = (seekBar.value / 100) * narrator.duration;
+      }
+      isSeeking = false;
     });
-  </script>
 
-</body>
-</html>
+    narrator.addEventListener("loadedmetadata", () => {
+      durationEl.textContent = formatTime(narrator.duration);
+      audioStatus.textContent = `List
