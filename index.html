@@ -14,13 +14,7 @@
       --panel: rgba(34, 24, 19, 0.94);
       --panel-border: rgba(255, 245, 232, 0.18);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: Georgia, "Times New Roman", serif;
       background: radial-gradient(circle at center, #785543 0%, var(--bg-wood) 100%);
@@ -33,377 +27,91 @@
       padding: 20px;
       gap: 16px;
     }
-
-    .scene {
-      width: 100%;
-      max-width: 920px;
-      aspect-ratio: 3 / 2;
-      position: relative;
-      perspective: 2000px;
-    }
-
+    .scene { width: 100%; max-width: 920px; aspect-ratio: 3 / 2; position: relative; }
     .book {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      display: flex;
-      background: var(--paper);
-      border-radius: 6px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.1);
-      overflow: hidden;
+      width: 100%; height: 100%; position: relative; display: flex;
+      background: var(--paper); border-radius: 6px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45); overflow: hidden;
     }
-
     .spine {
-      position: absolute;
-      left: 50%;
-      top: 0;
-      bottom: 0;
-      width: 24px;
+      position: absolute; left: 50%; top: 0; bottom: 0; width: 24px;
       transform: translateX(-50%);
-      background: linear-gradient(
-        to right,
-        rgba(0, 0, 0, 0.08) 0%,
-        rgba(0, 0, 0, 0.22) 50%,
-        rgba(0, 0, 0, 0.08) 100%
-      );
-      z-index: 20;
-      pointer-events: none;
+      background: linear-gradient(to right, rgba(0,0,0,0.08), rgba(0,0,0,0.22), rgba(0,0,0,0.08));
+      z-index: 20; pointer-events: none;
     }
-
-    .spread {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.45s ease;
-    }
-
-    .spread.active {
-      opacity: 1;
-      pointer-events: auto;
-      z-index: 5;
-    }
-
-    .page {
-      width: 50%;
-      height: 100%;
-      padding: 36px 40px;
-      background: var(--paper);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-    }
-
-    .page.left {
-      border-right: 1px solid var(--paper-shadow);
-    }
-
-    .page.image-page {
-      padding: 18px;
-      background: #f5efe2;
-    }
-
-    .page.image-page img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 6px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-    }
-
-    .cover-full {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #3e2b22;
-      padding: 20px;
-    }
-
-    .cover-full img {
-      max-height: 100%;
-      max-width: 100%;
-      object-fit: contain;
-      border-radius: 6px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    h1 {
-      font-size: 1.9rem;
-      color: var(--accent);
-      margin-bottom: 14px;
-      line-height: 1.2;
-    }
-
-    h2 {
-      font-size: 1.35rem;
-      color: var(--accent);
-      margin-bottom: 14px;
-    }
-
-    p {
-      font-size: 1.05rem;
-      line-height: 1.6;
-      margin-bottom: 12px;
-    }
-
-    .dialogue {
-      font-style: italic;
-      color: #4a3b30;
-    }
-
-    .page-number {
-      position: absolute;
-      bottom: 14px;
-      font-size: 0.85rem;
-      color: #8c7b6c;
-    }
-
-    .page.left .page-number {
-      left: 24px;
-    }
-
-    .page.right .page-number {
-      right: 24px;
-    }
-
+    .spread { position: absolute; inset: 0; display: flex; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+    .spread.active { opacity: 1; pointer-events: auto; z-index: 5; }
+    .page { width: 50%; height: 100%; padding: 34px 38px; background: var(--paper); display: flex; flex-direction: column; justify-content: center; position: relative; }
+    .page.left { border-right: 1px solid var(--paper-shadow); }
+    .page.image-page { padding: 18px; background: #f5efe2; }
+    .page.image-page img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+    .cover-full { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #3e2b22; padding: 20px; }
+    .cover-full img { max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 6px; }
+    h1 { font-size: 1.85rem; color: var(--accent); margin-bottom: 12px; }
+    h2 { font-size: 1.3rem; color: var(--accent); margin-bottom: 12px; }
+    p { font-size: 1.03rem; line-height: 1.55; margin-bottom: 10px; }
+    .dialogue { font-style: italic; color: #4a3b30; }
+    .page-number { position: absolute; bottom: 14px; font-size: 0.85rem; color: #8c7b6c; }
+    .page.left .page-number { left: 24px; }
+    .page.right .page-number { right: 24px; }
     .audio-menu {
-      width: 100%;
-      max-width: 920px;
-      background: var(--panel);
-      border: 1px solid var(--panel-border);
-      border-radius: 16px;
-      padding: 14px 18px;
-      color: #f7efe6;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      width: 100%; max-width: 920px; background: var(--panel);
+      border: 1px solid var(--panel-border); border-radius: 16px;
+      padding: 14px 18px; color: #f7efe6; display: flex; flex-direction: column; gap: 10px;
     }
-
-    .audio-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .audio-buttons {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    button, select {
-      font-family: inherit;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-    }
-
-    .audio-btn {
-      background: #efe3d3;
-      color: #2c241d;
-      padding: 8px 14px;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    .audio-btn.primary {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .audio-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-
-    .audio-menu select {
-      background: #3a2a22;
-      color: #f7efe6;
-      border: 1px solid var(--panel-border);
-      padding: 6px 12px;
-      font-size: 0.88rem;
-    }
-
-    .audio-timeline {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.84rem;
-      color: #e4d6c5;
-    }
-
-    .audio-timeline input[type="range"] {
-      flex: 1;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .audio-status {
-      font-size: 0.82rem;
-      color: #d7b99e;
-    }
-
-    .controls {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .nav-btn {
-      background: var(--accent);
-      color: #fff;
-      padding: 10px 22px;
-      font-size: 1rem;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .nav-btn:hover:not(:disabled) {
-      background: #9c4d2d;
-      transform: translateY(-1px);
-    }
-
-    .nav-btn:disabled {
-      background: #9e8f84;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
-    .indicator {
-      color: #f7efe6;
-      font-size: 0.95rem;
-      letter-spacing: 0.3px;
-    }
-
-    @media (max-width: 720px) {
-      .scene {
-        aspect-ratio: auto;
-        min-height: 520px;
-      }
-      .spread {
-        flex-direction: column;
-        position: relative;
-        display: none;
-      }
-      .spread.active {
-        display: flex;
-      }
-      .page {
-        width: 100%;
-        height: auto;
-        padding: 24px;
-      }
-      .spine {
-        display: none;
-      }
-      .page.image-page img {
-        max-height: 300px;
-      }
-    }
+    .audio-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .audio-buttons, .audio-meta, .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    button, select { font-family: inherit; border-radius: 999px; border: none; cursor: pointer; }
+    .audio-btn { background: #efe3d3; color: #2c241d; padding: 8px 14px; font-weight: 600; }
+    .audio-btn.primary { background: var(--accent); color: #fff; }
+    .audio-menu select { background: #3a2a22; color: #f7efe6; border: 1px solid var(--panel-border); padding: 6px 12px; }
+    .audio-timeline { display: flex; align-items: center; gap: 10px; font-size: 0.84rem; color: #e4d6c5; }
+    .audio-timeline input[type="range"] { flex: 1; accent-color: var(--accent); }
+    .audio-status { font-size: 0.82rem; color: #d7b99e; }
+    .nav-btn { background: var(--accent); color: #fff; padding: 10px 22px; font-size: 1rem; }
+    .nav-btn:disabled { background: #9e8f84; cursor: not-allowed; }
+    .indicator { color: #f7efe6; }
   </style>
 </head>
 <body>
-
   <div class="scene">
     <div class="book">
       <div class="spine"></div>
-
-      <!-- Página 0: Portada -->
       <div class="spread active">
-        <div class="cover-full">
-          <img src="portada.jpg" alt="Portada: El misterio de la galletita desaparecida" />
-        </div>
+        <div class="cover-full"><img src="portada.jpg" alt="Portada" /></div>
       </div>
-
-      <!-- Página 1: Inicio -->
       <div class="spread">
         <div class="page left">
           <h1>El misterio de la galletita desaparecida</h1>
-          <p>
-            La tarde en Palermo era tibia y tranquila, con el sol colándose por las persianas hasta el living.
-            Sobre la mesa baja quedaba un plato con tres galletitas de avena. Dos minutos después, cuando
-            volviste de buscar un vaso de agua, <strong>solo quedaba una</strong>.
-          </p>
-          <p>
-            Uli, de apenas dos años, estaba sentado en el piso con los ojos bien abiertos, señalando el plato
-            con un dedo rechoncho y diciendo:
-          </p>
-          <p class="dialogue">—¡No fue!</p>
-          <p class="dialogue">—Ajá —respondiste, acomodándote un sombrero imaginario de detective—. Tenemos un caso serio en nuestras manos. ¿Aceptas ser mi compañero de investigación?</p>
+          <p>La tarde en Palermo era tibia y tranquila. Sobre la mesa quedaba un plato con tres galletitas de avena; al volver, <strong>solo quedaba una</strong>.</p>
+          <p>Uli, de dos años, señalaba el plato: <span class="dialogue">—¡No fue!</span></p>
+          <p class="dialogue">—Tenemos un caso serio, compañero de investigación.</p>
           <span class="page-number">2</span>
         </div>
-        <div class="page right image-page">
-          <img src="escena1.jpg" alt="Uli y su padrino revisando el plato con la galletita" />
-          <span class="page-number">3</span>
-        </div>
+        <div class="page right image-page"><img src="escena1.jpg" alt="Escena 1" /><span class="page-number">3</span></div>
       </div>
-
-      <!-- Página 2: Pista 1 y 2 -->
       <div class="spread">
         <div class="page left">
-          <h2>Pista número uno: el rastro en la alfombra</h2>
-          <p>
-            En el suelo, justo al lado de la mesa, había dos migas doradas y una huella diminuta de media blanca.
-            Uli se agachó —con todo el equilibrio que le permitían sus dos años—, tocó una miga con cuidado y
-            la llevó directo a su boca antes de que pudieras decir <em>«no, eso es evidencia»</em>.
-          </p>
-          <p class="dialogue">—¡Ñam! —anunció.</p>
-          <h2>Pista número dos: el interrogatorio en el pasillo</h2>
-          <p>
-            La media blanca apuntaba hacia el pasillo. Allí estaba el gato, estirándose como si acabara de
-            terminar un turno de doce horas en la oficina. Uli le hizo un <em>«miau»</em> muy convincente y
-            luego señaló hacia el baño.
-          </p>
+          <h2>Pista 1 y Pista 2</h2>
+          <p>En la alfombra había migas y una huella de media blanca. Uli dijo <span class="dialogue">—¡Ñam!</span></p>
+          <p>En el pasillo, el gato se estiraba y Uli señaló hacia el baño.</p>
           <span class="page-number">4</span>
         </div>
-        <div class="page right image-page">
-          <img src="escena2.jpg" alt="Uli y su padrino interrogando al gato en el pasillo" />
-          <span class="page-number">5</span>
-        </div>
+        <div class="page right image-page"><img src="escena2.jpg" alt="Escena 2" /><span class="page-number">5</span></div>
       </div>
-
-      <!-- Página 3: Final -->
       <div class="spread">
         <div class="page left">
-          <h2>El giro final: el escondite perfecto</h2>
-          <p>
-            En el baño, la puerta estaba entornada. Al asomarte, viste a Uli agachado junto al cesto de la ropa,
-            intentando meter una galletita mordisqueada dentro de una pantufla. Cuando te escuchó, levantó la
-            vista con una sonrisa culpable y desarmante.
-          </p>
-          <p class="dialogue">—¡Pista! —dijo, alzando la galletita como un trofeo.</p>
-          <p class="dialogue">
-            —Caso resuelto —concluiste, levantándolo a upa—. El sospechoso principal actuó por impulso,
-            escondió el botín en un calzado y sobornó al testigo felino con indiferencia.
-          </p>
-          <p>
-            ¿La condena? Un abrazo gigante, lavarse las manos y compartir la última galletita mitad y mitad
-            antes de que caiga la noche.
-          </p>
+          <h2>El giro final</h2>
+          <p>En el baño, Uli guardaba una galletita mordisqueada dentro de una pantufla: <span class="dialogue">—¡Pista!</span></p>
+          <p>Caso resuelto: abrazo, manos limpias y compartir la última galletita.</p>
           <span class="page-number">6</span>
         </div>
-        <div class="page right image-page">
-          <img src="escena3.jpg" alt="Uli levantando la galletita mordisqueada en el baño" />
-          <span class="page-number">7</span>
-        </div>
+        <div class="page right image-page"><img src="escena3.jpg" alt="Escena 3" /><span class="page-number">7</span></div>
       </div>
     </div>
   </div>
 
-  <div class="audio-menu" aria-label="Menú de narración">
+  <div class="audio-menu">
     <div class="audio-top">
       <div class="audio-buttons">
         <button id="playPauseBtn" class="audio-btn primary" type="button">▶ Reproducir</button>
@@ -413,26 +121,20 @@
       <div class="audio-meta">
         <label for="trackSelect">Página:</label>
         <select id="trackSelect">
-          <option value="0">Portada (audio-portada.mp3)</option>
-          <option value="1">Páginas 2–3 (audio-p2-3.mp3)</option>
-          <option value="2">Páginas 4–5 (audio-p4-5.mp3)</option>
-          <option value="3">Páginas 6–7 (audio-p6-7.mp3)</option>
+          <option value="0">Portada</option>
+          <option value="1">Páginas 2–3</option>
+          <option value="2">Páginas 4–5</option>
+          <option value="3">Páginas 6–7</option>
         </select>
-
         <label for="speedSelect">Velocidad:</label>
         <select id="speedSelect">
           <option value="0.85">0.85x</option>
           <option value="1" selected>1x</option>
           <option value="1.15">1.15x</option>
         </select>
-
-        <label>
-          <input type="checkbox" id="autoAdvance" checked />
-          Seguir al terminar
-        </label>
+        <label><input type="checkbox" id="autoAdvance" checked /> Seguir al terminar</label>
       </div>
     </div>
-
     <div class="audio-timeline">
       <span id="currentTime">0:00</span>
       <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" />
@@ -442,9 +144,9 @@
   </div>
 
   <div class="controls">
-    <button id="prevBtn" class="nav-btn" disabled>← Anterior</button>
+    <button id="prevBtn" class="nav-btn" type="button" disabled>← Anterior</button>
     <span class="indicator" id="indicator">Portada</span>
-    <button id="nextBtn" class="nav-btn">Siguiente →</button>
+    <button id="nextBtn" class="nav-btn" type="button">Siguiente →</button>
   </div>
 
   <audio id="narrator" preload="metadata"></audio>
@@ -454,7 +156,6 @@
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
     const indicator = document.getElementById("indicator");
-
     const narrator = document.getElementById("narrator");
     const playPauseBtn = document.getElementById("playPauseBtn");
     const stopBtn = document.getElementById("stopBtn");
@@ -468,84 +169,43 @@
     const audioStatus = document.getElementById("audioStatus");
 
     const labels = ["Portada", "Páginas 2–3", "Páginas 4–5", "Páginas 6–7"];
-    const tracks = [
-      "audio-portada.mp3",
-      "audio-p2-3.mp3",
-      "audio-p4-5.mp3",
-      "audio-p6-7.mp3"
-    ];
-
+    const tracks = ["audio-portada.mp3", "audio-p2-3.mp3", "audio-p4-5.mp3", "audio-p6-7.mp3"];
     let current = 0;
-    let isSeeking = false;
 
-    function formatTime(sec) {
-      if (!Number.isFinite(sec) || sec < 0) return "0:00";
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${m}:${String(s).padStart(2, "0")}`;
-    }
+    const fmt = (s) => Number.isFinite(s) ? `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}` : "0:00";
 
-    function loadPage(index, autoplay = false) {
+    function goTo(index, autoplay = false) {
       current = Math.max(0, Math.min(spreads.length - 1, index));
-      spreads.forEach((spread, i) => {
-        spread.classList.toggle("active", i === current);
-      });
-
+      spreads.forEach((el, i) => el.classList.toggle("active", i === current));
       prevBtn.disabled = current === 0;
       nextBtn.disabled = current === spreads.length - 1;
-      indicator.textContent = labels[current] || `Página ${current}`; trackSelect.value = String(current);  narrator.pause(); narrator.src = tracks[current]; narrator.playbackRate = Number(speedSelect.value); narrator.load();  seekBar.value = 0; currentTimeEl.textContent = "0:00"; durationEl.textContent = "0:00"; playPauseBtn.textContent = "▶ Reproducir"; audioStatus.textContent = `Cargando ${tracks[current]}...`;
-
-      if (autoplay) {
-        narrator.play().catch(() => {
-          audioStatus.textContent = "Tocá Reproducir para escuchar";
-        });
-      }
+      indicator.textContent = labels[current];
+      trackSelect.value = String(current);
+      narrator.pause();
+      narrator.src = tracks[current];
+      narrator.playbackRate = Number(speedSelect.value);
+      narrator.load();
+      playPauseBtn.textContent = "▶ Reproducir";
+      audioStatus.textContent = tracks[current];
+      if (autoplay) narrator.play().catch(() => { audioStatus.textContent = "Sin audio o bloqueado"; });
     }
 
-    playPauseBtn.addEventListener("click", () => {
-      if (narrator.paused) {
-        narrator.play().catch(() => {
-          audioStatus.textContent = `Falta subir ${tracks[current]}`;
-        });
-      } else {
-        narrator.pause();
-      }
-    });
+    prevBtn.onclick = () => goTo(current - 1, false);
+    nextBtn.onclick = () => goTo(current + 1, false);
+    trackSelect.onchange = () => goTo(Number(trackSelect.value), true);
+    speedSelect.onchange = () => { narrator.playbackRate = Number(speedSelect.value); };
+    playPauseBtn.onclick = () => narrator.paused ? narrator.play().catch(() => { audioStatus.textContent = "Error al reproducir"; }) : narrator.pause();
+    stopBtn.onclick = () => { narrator.pause(); narrator.currentTime = 0; };
+    restartBtn.onclick = () => { narrator.currentTime = 0; narrator.play().catch(() => {}); };
+    seekBar.onchange = () => { if (narrator.duration) narrator.currentTime = (seekBar.value / 100) * narrator.duration; };
+    narrator.onloadedmetadata = () => { durationEl.textContent = fmt(narrator.duration); };
+    narrator.ontimeupdate = () => { currentTimeEl.textContent = fmt(narrator.currentTime); if (narrator.duration) seekBar.value = (narrator.currentTime / narrator.duration) * 100; };
+    narrator.onplay = () => { playPauseBtn.textContent = "⏸ Pausar"; audioStatus.textContent = "Reproduciendo"; };
+    narrator.onpause = () => { playPauseBtn.textContent = "▶ Reproducir"; if (!narrator.ended) audioStatus.textContent = "Pausado"; };
+    narrator.onended = () => { if (autoAdvance.checked && current < spreads.length - 1) goTo(current + 1, true); else audioStatus.textContent = "Terminado"; };
+    narrator.onerror = () => { audioStatus.textContent = `Revisá ${tracks[current]}`; };
 
-    stopBtn.addEventListener("click", () => {
-      narrator.pause();
-      narrator.currentTime = 0;
-      playPauseBtn.textContent = "▶ Reproducir";
-      audioStatus.textContent = "Detenido";
-    });
-
-    restartBtn.addEventListener("click", () => {
-      narrator.currentTime = 0;
-      narrator.play().catch(() => {});
-    });
-
-    trackSelect.addEventListener("change", () => {
-      loadPage(Number(trackSelect.value), true);
-    });
-
-    speedSelect.addEventListener("change", () => {
-      narrator.playbackRate = Number(speedSelect.value);
-    });
-
-    seekBar.addEventListener("input", () => {
-      isSeeking = true;
-      if (narrator.duration) {
-        currentTimeEl.textContent = formatTime((seekBar.value / 100) * narrator.duration);
-      }
-    });
-
-    seekBar.addEventListener("change", () => {
-      if (narrator.duration) {
-        narrator.currentTime = (seekBar.value / 100) * narrator.duration;
-      }
-      isSeeking = false;
-    });
-
-    narrator.addEventListener("loadedmetadata", () => {
-      durationEl.textContent = formatTime(narrator.duration);
-      audioStatus.textContent = `List
+    goTo(0, false);
+  </script>
+</body>
+</html>
